@@ -1,6 +1,6 @@
 {
-    "version":  "2.6.0",
-    "updated_at":  "2026-12-14T05:35:42Z",
+    "version":  "2.6.1",
+    "updated_at":  "2026-12-14T05:40:55Z",
     "file_count":  143,
     "files":  [
                   {
@@ -610,8 +610,8 @@
                   },
                   {
                       "path":  "velocity_ui_store/vanilla/garrysmod/html/css/menu/GMod2Theme.css",
-                      "size":  10658,
-                      "sha256":  "080587bb37a603c81c014e27a2b22bec9d2071bde83969a555417d2801a963d3"
+                      "size":  13219,
+                      "sha256":  "55ebe3c3083efdce9aac4351bf8710fa72829664a8f81efd86c7f16b1b2ecbe5"
                   },
                   {
                       "path":  "velocity_ui_store/vanilla/garrysmod/html/js/menu/velocity_ui_state.js",

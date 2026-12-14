@@ -204,6 +204,131 @@
 	gap: 8px;
 }
 
+.vel-opt-card {
+	margin-bottom: 12px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(var(--g2-accent-rgb), 0.30);
+	overflow: hidden;
+	transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.vel-opt-card:hover {
+	border-color: rgba(var(--g2-accent-rgb), 0.55);
+}
+
+.vel-opt-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 11px 14px;
+	cursor: pointer;
+	user-select: none;
+	transition: background 0.15s ease;
+}
+
+.vel-opt-head:hover {
+	background: rgba(var(--g2-accent-rgb), 0.09);
+}
+
+.vel-opt-head-left {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.vel-opt-chevron {
+	display: inline-block;
+	font-size: 12px;
+	color: var(--g2-accent);
+	transition: transform 0.18s ease;
+}
+
+.vel-opt-card.expanded .vel-opt-chevron {
+	transform: rotate(90deg);
+}
+
+.vel-opt-badge {
+	font-family: Consolas, monospace;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--g2-accent);
+	background: rgba(var(--g2-accent-rgb), 0.14);
+	border: 1px solid rgba(var(--g2-accent-rgb), 0.32);
+	padding: 2px 7px;
+	border-radius: 999px;
+}
+
+.vel-opt-body {
+	display: none;
+	flex-direction: column;
+	gap: 6px;
+	padding: 0 12px 12px 12px;
+	border-top: 1px solid rgba(255, 255, 255, 0.07);
+	padding-top: 10px;
+}
+
+.vel-opt-card.expanded .vel-opt-body {
+	display: flex;
+}
+
+.vel-opt-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 8px 11px;
+	border-radius: 9px;
+	background: rgba(0, 0, 0, 0.24);
+	border: 1px solid rgba(255, 255, 255, 0.07);
+	cursor: pointer;
+	transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.vel-opt-item:hover {
+	background: rgba(255, 255, 255, 0.06);
+	border-color: rgba(var(--g2-accent-rgb), 0.35);
+}
+
+.vel-opt-item-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #e2e8f0;
+}
+
+.vel-switch-sm {
+	width: 36px;
+	height: 20px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.14);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	position: relative;
+	flex-shrink: 0;
+	transition: all 0.16s ease;
+}
+
+.vel-switch-sm.on {
+	background: var(--g2-accent);
+	border-color: var(--g2-accent);
+}
+
+.vel-switch-sm-knob {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+	transition: transform 0.16s ease;
+}
+
+.vel-switch-sm.on .vel-switch-sm-knob {
+	transform: translateX(16px);
+}
+
 #vel-theme-controls.disabled {
 	opacity: 0.42;
 	pointer-events: none;
