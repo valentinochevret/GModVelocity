@@ -1,0 +1,15 @@
+# ==============================================================================
+# GMod Velocity — Discord Rich Presence ("Joue à GMod Velocity")
+# ==============================================================================
+# OPTION 1 (Recommandé — Rich Presence complet avec Map + Mode + Chrono en direct) :
+#   1. Va sur https://discord.com/developers/applications -> "New Application"
+#   2. Nomme-la :  GMod Velocity
+#   3. Copie l'Application ID (une suite de chiffres) et colle-le sur une ligne ci-dessous
+#      (sans le symbole #), puis sauvegarde ce fichier et relance GModVelocity.exe.
+#
+# OPTION 2 (Sans créer d'app Discord) :
+#   Lance GModVelocity.exe, puis dans Discord : Paramètres -> Jeux enregistrés ->
+#   "Ajoutez-le !" -> sélectionne "GMod Velocity".
+# ==============================================================================
+
+# Colle ton Application ID Discord ci-dessous (exemple : 1234567890123456789) :

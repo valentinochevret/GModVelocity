@@ -1,0 +1,5 @@
+// GMod Velocity — Engine Boot Script
+// Ensures autoexec.cfg and command-line +convars (stuffcmds) always execute on boot
+exec autoexec.cfg
+stuffcmds
+startupmenu

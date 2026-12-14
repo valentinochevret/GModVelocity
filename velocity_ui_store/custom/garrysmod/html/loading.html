@@ -1,0 +1,270 @@
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>GMod Velocity — Chargement...</title>
+		<link rel="stylesheet" type="text/css" href="loading.css" />
+	</head>
+	<body>
+		<div id="mapbg"></div>
+		<div id="grid-overlay"></div>
+
+		<div id="background">
+			<div id="container">
+				<div class="emblem-wrap">
+					<div class="ring-outer"></div>
+					<img class="g2-logo" id="velLoadLogo" src="img/velocity_logo.png" alt="GMod Velocity" />
+				</div>
+				<div class="title">GMOD <span>VELOCITY</span></div>
+				<div class="subtitle" id="statusLine">Initializing optimized engine...</div>
+
+				<div class="stage-bar" id="stageBar">
+					<div class="stage active" data-step="0"><span class="dot"></span><span id="st0">Connecting</span></div>
+					<div class="stage-sep"></div>
+					<div class="stage" data-step="1"><span class="dot"></span><span id="st1">Resources</span></div>
+					<div class="stage-sep"></div>
+					<div class="stage" data-step="2"><span class="dot"></span><span id="st2">Addons</span></div>
+					<div class="stage-sep"></div>
+					<div class="stage" data-step="3"><span class="dot"></span><span id="st3">Map</span></div>
+					<div class="stage-sep"></div>
+					<div class="stage" data-step="4"><span class="dot"></span><span id="st4">Lua &amp; Ready</span></div>
+				</div>
+			</div>
+
+			<div class="bottom-dock">
+				<div class="dock-topline"></div>
+
+				<div class="server_info" id="serverInfo">
+					<img id="mapimg" src="asset://mapimage/invalid_map" onerror="this.style.display='none'" />
+					<div class="text">
+						<div class="badges">
+							<span class="badge" id="serverGamemode">Sandbox</span>
+							<span class="badge dim" id="serverMap">Chargement...</span>
+							<span class="badge dim" id="serverSlots">Solo</span>
+						</div>
+						<div id="serverName">GMod Velocity</div>
+					</div>
+				</div>
+
+				<div class="progress-zone">
+					<div class="progress-meta">
+						<span id="fileTicker">Préparation du moteur Velocity...</span>
+						<div class="meta-right">
+							<span class="meta-pill" id="filesCounter">Cache prêt</span>
+							<span class="meta-pill" id="elapsedTimer">00:00</span>
+							<span id="percentText">8%</span>
+						</div>
+					</div>
+					<div class="progress-track">
+						<div class="progress-fill" id="progressBar" style="width: 8%;"></div>
+					</div>
+				</div>
+			</div>
+
+			<div id="spambox"></div>
+		</div>
+
+		<script type="text/javascript">
+			// Sync active Escape-Menu theme & logo hue from localStorage
+			function applySavedTheme() {
+				try {
+					var raw = localStorage.getItem("velocity_ui_theme_v2");
+					if (!raw) return;
+					var t = JSON.parse(raw);
+					if (!t || !t.accent) return;
+					var hex = String(t.accent).replace("#", "");
+					var n = parseInt(hex, 16);
+					var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+					var root = document.documentElement.style;
+					root.setProperty("--v-accent", t.accent);
+					root.setProperty("--v-accent-rgb", r + ", " + g + ", " + b);
+					if (t.panel) {
+						var pn = parseInt(String(t.panel).replace("#", ""), 16);
+						root.setProperty("--v-panel-rgb", ((pn >> 16) & 255) + ", " + ((pn >> 8) & 255) + ", " + (pn & 255));
+					}
+					// Hue rotate logo from native cyan (190 deg)
+					var rr = r / 255, gg = g / 255, bb = b / 255;
+					var mx = Math.max(rr, gg, bb), mn = Math.min(rr, gg, bb), d = mx - mn;
+					var h = 0, s = mx === 0 ? 0 : (d / mx) * 100;
+					if (d !== 0) {
+						if (mx === rr) h = ((gg - bb) / d + (gg < bb ? 6 : 0)) * 60;
+						else if (mx === gg) h = ((bb - rr) / d + 2) * 60;
+						else h = ((rr - gg) / d + 4) * 60;
+					}
+					var logo = document.getElementById("velLoadLogo");
+					if (logo) {
+						if (s < 16) logo.style.filter = "saturate(0) brightness(1.18)";
+						else logo.style.filter = "hue-rotate(" + Math.round(((h - 190) % 360 + 360) % 360) + "deg) saturate(1.12)";
+					}
+				} catch (e) {}
+			}
+			applySavedTheme();
+
+			var LOAD_I18N = {
+				fr: { init: "Préparation du chargement...", s0: "Connexion", s1: "Téléchargement", s2: "Addons", s3: "Carte", s4: "Lua & Prêt", solo: "Solo", maxp: "Max %d joueurs", cache: "Cache prêt", files: "fichiers", dl: "Téléchargement : ", c0: "Connexion au serveur...", c1: "Vérification des ressources...", c2: "Montage des addons...", c3: "Chargement de la carte...", c3b: "Synchronisation client...", c4a: "Initialisation du moteur Lua...", c4b: "Lua prêt — Entrée dans la partie..." },
+				en: { init: "Preparing to load...", s0: "Connecting", s1: "Downloads", s2: "Addons", s3: "Map", s4: "Lua & Ready", solo: "Singleplayer", maxp: "Max %d players", cache: "Cache ready", files: "files", dl: "Downloading: ", c0: "Connecting to server...", c1: "Checking resources...", c2: "Mounting addons...", c3: "Loading map...", c3b: "Syncing client info...", c4a: "Starting Lua engine...", c4b: "Lua ready — Entering game..." },
+				es: { init: "Preparando carga...", s0: "Conexión", s1: "Descargas", s2: "Addons", s3: "Mapa", s4: "Lua y Listo", solo: "Un jugador", maxp: "Máx. %d jugadores", cache: "Caché lista", files: "archivos", dl: "Descargando: ", c0: "Conectando al servidor...", c1: "Comprobando recursos...", c2: "Montando addons...", c3: "Cargando mapa...", c3b: "Sincronizando cliente...", c4a: "Iniciando Lua...", c4b: "Lua listo — Entrando..." },
+				de: { init: "Laden wird vorbereitet...", s0: "Verbinden", s1: "Downloads", s2: "Addons", s3: "Karte", s4: "Lua & Bereit", solo: "Einzelspieler", maxp: "Max. %d Spieler", cache: "Cache bereit", files: "Dateien", dl: "Lade herunter: ", c0: "Verbinde mit Server...", c1: "Prüfe Ressourcen...", c2: "Addons werden geladen...", c3: "Karte wird geladen...", c3b: "Client wird synchronisiert...", c4a: "Lua wird gestartet...", c4b: "Lua bereit — Trete bei..." },
+				ru: { init: "Подготовка к загрузке...", s0: "Подключение", s1: "Загрузка", s2: "Аддоны", s3: "Карта", s4: "Lua и Готово", solo: "Одиночная", maxp: "Макс. %d игр.", cache: "Кэш готов", files: "файлов", dl: "Загрузка: ", c0: "Подключение к серверу...", c1: "Проверка ресурсов...", c2: "Монтирование аддонов...", c3: "Загрузка карты...", c3b: "Синхронизация клиента...", c4a: "Запуск Lua...", c4b: "Lua готов — Вход в игру..." }
+			};
+			var filesTotal = 0;
+			var filesNeeded = 0;
+			var filesDone = 0;
+			var currentPct = 8;
+			var currentStage = 0;
+			var startMs = Date.now();
+			var loadLang = "en";
+			function lt(k) { return (LOAD_I18N[loadLang] || LOAD_I18N.en)[k] || LOAD_I18N.en[k] || k; }
+			function applyLoadLang(raw) {
+				var c = String(raw || "en").toLowerCase().slice(0, 2);
+				loadLang = LOAD_I18N[c] ? c : "en";
+				for (var i = 0; i < 5; i++) {
+					var el = document.getElementById("st" + i);
+					if (el) el.textContent = lt("s" + i);
+				}
+				var fc = document.getElementById("filesCounter");
+				if (fc && filesTotal === 0) fc.textContent = lt("cache");
+			}
+			try { applyLoadLang(localStorage.getItem("velocity_ui_lang") || "en"); } catch (e) { applyLoadLang("en"); }
+			document.getElementById("statusLine").textContent = lt("init");
+			document.getElementById("fileTicker").textContent = lt("init");
+
+			function ResetLoading() {
+				filesTotal = 0;
+				filesNeeded = 0;
+				filesDone = 0;
+				currentPct = 8;
+				currentStage = 0;
+				startMs = Date.now();
+				try { applySavedTheme(); } catch (e) {}
+				try { applyLoadLang(localStorage.getItem("velocity_ui_lang") || "en"); } catch (e) {}
+				var nodes = document.querySelectorAll("#stageBar .stage");
+				for (var i = 0; i < nodes.length; i++) {
+					nodes[i].classList.remove("active", "done");
+					if (i === 0) nodes[i].classList.add("active");
+				}
+				var bar = document.getElementById("progressBar");
+				var pctEl = document.getElementById("percentText");
+				var timerEl = document.getElementById("elapsedTimer");
+				var fc = document.getElementById("filesCounter");
+				var sl = document.getElementById("statusLine");
+				var ft = document.getElementById("fileTicker");
+				var sn = document.getElementById("serverName");
+				var sm = document.getElementById("serverMap");
+				var sg = document.getElementById("serverGamemode");
+				var ss = document.getElementById("serverSlots");
+				var imgEl = document.getElementById("mapimg");
+				var bgEl = document.getElementById("mapbg");
+				if (bar) bar.style.width = "8%";
+				if (pctEl) pctEl.textContent = "8%";
+				if (timerEl) timerEl.textContent = "00:00";
+				if (fc) fc.textContent = lt("cache");
+				if (sl) sl.textContent = lt("init");
+				if (ft) ft.textContent = lt("init");
+				if (sn) sn.textContent = "GMod Velocity";
+				if (sm) sm.textContent = "...";
+				if (sg) sg.textContent = "Sandbox";
+				if (ss) ss.textContent = lt("solo");
+				if (imgEl) imgEl.style.display = "none";
+				if (bgEl) bgEl.style.backgroundImage = "none";
+			}
+
+			setInterval(function () {
+				var sec = Math.floor((Date.now() - startMs) / 1000);
+				var mm = Math.floor(sec / 60);
+				var ss = sec % 60;
+				var el = document.getElementById("elapsedTimer");
+				if (el) el.textContent = (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
+			}, 1000);
+
+			function setStage(idx) {
+				if (idx < currentStage) return;
+				currentStage = idx;
+				var nodes = document.querySelectorAll("#stageBar .stage");
+				for (var i = 0; i < nodes.length; i++) {
+					nodes[i].classList.remove("active", "done");
+					if (i < idx) nodes[i].classList.add("done");
+					else if (i === idx) nodes[i].classList.add("active");
+				}
+			}
+
+			function setPct(p) {
+				p = Math.min(100, Math.max(currentPct, Math.round(p)));
+				currentPct = p;
+				var bar = document.getElementById("progressBar");
+				var pctEl = document.getElementById("percentText");
+				if (bar) bar.style.width = p + "%";
+				if (pctEl) pctEl.textContent = p + "%";
+			}
+
+			function updateFiles() {
+				var counter = document.getElementById("filesCounter");
+				if (filesTotal > 0) {
+					var completed = Math.max(filesTotal - filesNeeded, filesDone);
+					var pct = Math.min(92, Math.max(12, Math.round((completed / filesTotal) * 80) + 12));
+					setPct(pct);
+					if (counter) counter.textContent = completed + " / " + filesTotal + " " + lt("files");
+				}
+			}
+
+			function GameDetails( servername, serverurl, mapname, maxplayers, steamid, gamemode, volume, lang, gamemodeNice ) {
+				if (lang) applyLoadLang(lang);
+				var mapImg = "asset://mapimage/" + mapname;
+				document.getElementById("serverName").textContent = servername || "GMod Velocity";
+				document.getElementById("serverMap").textContent = mapname || "";
+				document.getElementById("serverGamemode").textContent = gamemodeNice || gamemode || "Sandbox";
+				var slotsEl = document.getElementById("serverSlots");
+				if (slotsEl) slotsEl.textContent = (maxplayers && maxplayers > 1) ? lt("maxp").replace("%d", maxplayers) : lt("solo");
+
+				var imgEl = document.getElementById("mapimg");
+				imgEl.style.display = "block";
+				imgEl.setAttribute("src", mapImg);
+				document.getElementById("mapbg").style.backgroundImage = "url('" + mapImg + "')";
+				setStage(1);
+				setPct(22);
+			}
+
+			function SetFilesTotal( total ) {
+				filesTotal = total || 0;
+				updateFiles();
+			}
+
+			function SetFilesNeeded( needed ) {
+				filesNeeded = needed || 0;
+				updateFiles();
+			}
+
+			function DownloadingFile( file ) {
+				filesDone++;
+				setStage(1);
+				var shortName = String(file || "").split("/").pop();
+				document.getElementById("fileTicker").textContent = lt("dl") + (shortName || file);
+				updateFiles();
+			}
+
+			function SetStatusChanged( status ) {
+				if (!status) return;
+				var low = String(status).toLowerCase();
+				var txt = status;
+
+				if (low.indexOf("retrieving") >= 0 || low.indexOf("connecting") >= 0 || low.indexOf("parsing") >= 0) {
+					txt = lt("c0"); setStage(0); setPct(18);
+				} else if (low.indexOf("download") >= 0 || low.indexOf("resource") >= 0 || low.indexOf("extract") >= 0) {
+					txt = lt("c1"); setStage(1); setPct(36);
+				} else if (low.indexOf("workshop") >= 0 || low.indexOf("mount") >= 0 || low.indexOf("addon") >= 0) {
+					txt = lt("c2"); setStage(2); setPct(54);
+				} else if (low.indexOf("sending client") >= 0) {
+					txt = lt("c3b"); setStage(3); setPct(74);
+				} else if (low.indexOf("starting lua") >= 0) {
+					txt = lt("c4a"); setStage(4); setPct(86);
+				} else if (low.indexOf("lua started") >= 0) {
+					txt = lt("c4b"); setStage(4); setPct(96);
+				} else if (low.indexOf("loading") >= 0 || low.indexOf("initial") >= 0 || low.indexOf("local server") >= 0 || low.indexOf("spawning") >= 0) {
+					txt = lt("c3"); setStage(3); setPct(64);
+				}
+
+				document.getElementById("statusLine").textContent = txt;
+				document.getElementById("fileTicker").textContent = status;
+			}
+		</script>
+	</body>
+</html>

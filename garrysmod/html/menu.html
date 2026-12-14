@@ -1,0 +1,249 @@
+<html>
+<head>
+
+	<title>GMod Velocity — Main Menu</title>
+
+	<link rel="stylesheet" type="text/css" href="css/menu/Menu.css" />
+	<link rel="stylesheet" type="text/css" href="css/menu/NavBar.css" />
+	<link rel="stylesheet" type="text/css" href="css/menu/PageOptions.css" />
+	<link rel="stylesheet" type="text/css" href="css/menu/NewGame.css" />
+	<link rel="stylesheet" type="text/css" href="css/menu/Servers.css" />
+	<link rel="stylesheet" type="text/css" href="css/Workshop.css" />
+	<link rel="stylesheet" type="text/css" href="css/menu/GMod2Theme.css" />
+
+	<script type="text/javascript" src="js/thirdparty/jquery.js"></script>
+	<script type="text/javascript" src="js/thirdparty/angular.js"></script>
+	<script type="text/javascript" src="js/thirdparty/angular-route.js"></script>
+
+	<script type="text/javascript" src="js/menu/WorkshopFiles.js"></script>
+	<script type="text/javascript" src="js/menu/Subscriptions.js"></script>
+	<script type="text/javascript" src="js/menu/menuApp.js"></script>
+	<script type="text/javascript" src="js/menu/common.js"></script>
+	<script type="text/javascript" src="js/menu/control.Menu.js"></script>
+	<script type="text/javascript" src="js/menu/control.Main.js"></script>
+	<script type="text/javascript" src="js/menu/control.NewGame.js"></script>
+	<script type="text/javascript" src="js/menu/control.Servers.js"></script>
+	<script type="text/javascript" src="js/menu/control.Addons.js"></script>
+	<script type="text/javascript" src="js/menu/control.Demos.js"></script>
+	<script type="text/javascript" src="js/menu/control.Saves.js"></script>
+	<script type="text/javascript" src="js/menu/control.Dupes.js"></script>
+
+	<script type="text/javascript" src="js/ngLocalize.js"></script>
+	<script type="text/javascript" src="js/menu/velocity_ui_state.js"></script>
+	<script type="text/javascript" src="js/menu/gmod2.js"></script>
+
+</head>
+
+<body ng-app="MenuApp" ng-controller="MenuController">
+
+<div id="version" ng-click="ShowNews()" ng-show="Branch"><span ng-show="Branch != 'unknown'">You are on the {{Branch}} branch. Click here to find out more. ( </span>{{Version}}<span ng-show="Branch != 'unknown'"> )</span></div>
+
+<div ng-view>
+
+</div>
+
+<!-- GMod Velocity UI Customizer Modal -->
+<div id="vel-customizer-backdrop" onclick="if(event.target===this) VelocityCloseCustomizer()">
+	<div id="vel-customizer-modal">
+		<div class="vel-modal-header">
+			<div class="vel-modal-title-wrap">
+				<img src="img/velocity_logo.png" class="vel-modal-logo" />
+				<div class="vel-modal-title" data-vel-i18n="modal_title">Personnaliser l'UI</div>
+			</div>
+			<button class="vel-close-btn" onclick="VelocityCloseCustomizer()">&times;</button>
+		</div>
+
+		<div class="vel-master-row" id="vel-master-row" onclick="VelocityToggleCustomUI()">
+			<span class="vel-color-name" data-vel-i18n="custom_ui_title">UI Personnalisée</span>
+			<div class="vel-switch on" id="vel-custom-ui-switch"><span class="vel-switch-knob"></span></div>
+		</div>
+
+		<div class="vel-restart-box" id="vel-restart-box">
+			<div class="vel-restart-text" id="vel-restart-text" data-vel-i18n="restart_prompt">Redémarrer pour appliquer ?</div>
+			<div class="vel-restart-actions">
+				<button class="vel-btn-ghost" onclick="VelocityCancelRestart()" data-vel-i18n="cancel">Annuler</button>
+				<button class="vel-btn-primary" onclick="VelocityConfirmRestart()" data-vel-i18n="restart_now">Redémarrer</button>
+			</div>
+		</div>
+
+		<div class="vel-opt-card" id="vel-opt-card">
+			<div class="vel-opt-head" onclick="VelocityToggleOptExpand()">
+				<div class="vel-opt-head-left">
+					<span class="vel-opt-chevron" id="vel-opt-chevron">&#9656;</span>
+					<span class="vel-color-name" data-vel-i18n="opt_title">Optimisation</span>
+					<span class="vel-opt-badge" id="vel-opt-badge">9/9</span>
+				</div>
+				<div class="vel-switch on" id="vel-opt-master-switch" onclick="event.stopPropagation(); VelocityToggleOptMaster()"><span class="vel-switch-knob"></span></div>
+			</div>
+			<div class="vel-opt-body" id="vel-opt-body"></div>
+		</div>
+
+		<div id="vel-theme-controls">
+			<div class="vel-section-label" data-vel-i18n="presets_label">Thèmes</div>
+			<div class="vel-preset-grid" id="vel-preset-grid"></div>
+
+			<div class="vel-section-label" data-vel-i18n="custom_colors_label">Couleurs</div>
+			<div class="vel-color-rows">
+				<div class="vel-color-row" id="vel-row-accent" onclick="VelocitySelectSlot('accent')">
+					<span class="vel-color-name" data-vel-i18n="slot_accent_name">Accentuation</span>
+					<div class="vel-color-ctrl">
+						<span class="vel-hex" id="vel-hex-accent">#00D4FF</span>
+						<span class="vel-swatch-btn" id="vel-sw-accent"></span>
+					</div>
+				</div>
+
+				<div class="vel-color-row" id="vel-row-panel" onclick="VelocitySelectSlot('panel')">
+					<span class="vel-color-name" data-vel-i18n="slot_panel_name">Panneaux</span>
+					<div class="vel-color-ctrl">
+						<span class="vel-hex" id="vel-hex-panel">#0C1220</span>
+						<span class="vel-swatch-btn" id="vel-sw-panel"></span>
+					</div>
+				</div>
+
+				<div class="vel-color-row" id="vel-row-navbar" onclick="VelocitySelectSlot('navbar')">
+					<span class="vel-color-name" data-vel-i18n="slot_navbar_name">Barre des items</span>
+					<div class="vel-color-ctrl">
+						<span class="vel-hex" id="vel-hex-navbar">#09101D</span>
+						<span class="vel-swatch-btn" id="vel-sw-navbar"></span>
+					</div>
+				</div>
+
+				<div class="vel-color-row" id="vel-row-navAccent" onclick="VelocitySelectSlot('navAccent')">
+					<span class="vel-color-name" data-vel-i18n="slot_navaccent_name">Accent barre</span>
+					<div class="vel-color-ctrl">
+						<span class="vel-hex" id="vel-hex-navAccent">#00D4FF</span>
+						<span class="vel-swatch-btn" id="vel-sw-navAccent"></span>
+					</div>
+				</div>
+			</div>
+
+			<div class="vel-picker-box" id="vel-picker-box">
+				<div class="vel-picker-head">
+					<span id="vel-picker-label">Accentuation</span>
+					<span class="vel-hex" id="vel-picker-hex">#00D4FF</span>
+				</div>
+				<div class="vel-quick-swatches" id="vel-quick-swatches"></div>
+				<div class="vel-sliders">
+					<div class="vel-slider-row">
+						<span data-vel-i18n="sl_hue">Teinte</span>
+						<input type="range" id="vel-sl-h" min="0" max="360" value="190" oninput="VelocitySliderInput()" />
+					</div>
+					<div class="vel-slider-row">
+						<span data-vel-i18n="sl_sat">Sat.</span>
+						<input type="range" id="vel-sl-s" min="0" max="100" value="100" oninput="VelocitySliderInput()" />
+					</div>
+					<div class="vel-slider-row">
+						<span data-vel-i18n="sl_lum">Lum.</span>
+						<input type="range" id="vel-sl-l" min="3" max="85" value="50" oninput="VelocitySliderInput()" />
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="vel-modal-footer">
+			<button class="vel-btn-ghost" onclick="VelocityResetTheme()" data-vel-i18n="reset_btn">Réinitialiser</button>
+			<button class="vel-btn-primary" onclick="VelocityCloseCustomizer()" data-vel-i18n="close_btn">Fermer</button>
+		</div>
+	</div>
+</div>
+
+<div id="NavBar">
+
+	<div class="group left">
+
+		<a href="#/" class="button ui_sound_return" ng-show="ShowBack" id="BackToMenu"><img src='img/back_to_main_menu.png' loading="lazy"><span ng-Localize="'back_to_main_menu'" ></span></a>
+
+	</div>
+
+	<div class="group center">
+		<div class="button bigicon" ng-show="InGame" ng-click="BackToGame()"><a href="#/"><img src='img/back_to_game.png' loading="lazy"><span ng-Localize="'back_to_game'"></span></a></div>
+		<div class="button bigicon hidelabel" ng-show="InGame && ShowFavButton && !IsCurrentServerFav" ng-click="ToggleServerFavorites( true )"><a href="#/"><img src='img/favourite_server.png' loading="lazy"><span ng-Localize="'favorite_this_server'"></span></a></div>
+		<div class="button bigicon hidelabel" ng-show="InGame && ShowFavButton && IsCurrentServerFav" ng-click="ToggleServerFavorites( false )"><a href="#/"><img src='img/favourite_server_del.png' loading="lazy"><span ng-Localize="'unfavorite_this_server'"></span></a></div>
+	</div>
+
+	<div class="group right">
+		<div class="button smallicon hidelabel" onclick="GMod2OpenConsole()" title="Ouvrir la console développeur" style="padding-left: 10px; padding-right: 10px;">
+			<span style="padding-left: 0; top: 12px; font-family: Consolas, monospace;">&gt;_</span>
+		</div>
+		<div class="button smallicon hidelabel" style="overflow: visible;" ng-click="ToggleProblems()"><img ng-src='img/error.png'>
+			<span ng-Localize="'problems'"></span>
+			<number ng-show="ProblemCount > 0" class="{{IfElse( ProblemSeverity > 0, 'severity' + ProblemSeverity, '' )}}">{{ProblemCount}}</number>
+		</div>
+		<div class="button smallicon" ng-click="TogglePopup('.kinect_settings')" ng-show="kinect.available"><img ng-src='img/kinect.png' loading="lazy"><span></span></div>
+		<div class="button smallicon hidelabel" ng-click="ToggleGames()"><img ng-src='img/games.png'><span ng-Localize="'games'"></span></div>
+		<div class="button smallicon" ng-click="ToggleLanguage()"><img style="margin-top: 9px;" ng-src='../resource/localization/{{Language}}.png'><span></span></div>
+		<div class="button bigicon" ng-click="ToggleGamemodes()"><img ng-src='../gamemodes/{{Gamemode}}/icon24.png'><span>{{GamemodeTitle}}</span></div>
+	</div>
+
+</div>
+
+<ul class="gamemode_list popup">
+	<li ng-repeat="gm in Gamemodes|filter:{menusystem:true}|orderBy:'name'" ng-click="SelectGamemode( gm )">
+		<img ng-src='../gamemodes/{{gm.name}}/icon24.png' loading="lazy"><span>{{gm.title}}</span>
+	</li>
+</ul>
+
+<ul class="language_list popup">
+	<li ng-repeat="lang in Languages" ng-click="SelectLanguage( lang )">
+		<img ng-src='../resource/localization/{{lang}}.png' loading="lazy">
+	</li>
+</ul>
+
+<ul class="games_list popup">
+
+	<li class="notowned"><img src='img/notowned.png' width="16" height="16" loading="lazy"> <span ng-Localize="'game_not_owned'"></span></li>
+	<li class="notinstalled"><img src='img/notinstalled.png' width="16" height="16" loading="lazy"> <span ng-Localize="'game_not_installed'"></span></li>
+	<hr/>
+	<li ng-repeat="game in Games|orderBy:['-installed','-owned','title']" class="game-item {{ !game.owned ? 'notowned' : '' }} {{ !game.installed ? 'notinstalled' : '' }}">
+		<input type=checkbox ng-model="game.mounted" ng-show="game.installed" ng-change="GameMountChanged( game )"/>
+		<img src='img/notowned.png' ng-show="!game.owned" width="16" height="16" loading="lazy">
+		<img src='img/notinstalled.png' ng-show="game.owned && !game.installed" width="16" height="16" loading="lazy">
+		<img ng-src='../materials/games/16/{{game.folder}}.png' style="margin-left: 20px;" loading="lazy">
+		<span style="margin-left: 16px;">{{game.title}}</span>
+	</li>
+
+</ul>
+
+<ul class="kinect_settings popup">
+
+	<li>
+		<div>
+
+			<p>
+				<label style="display: block">
+					<input type="checkbox" ng-model="kinect.show_color" ng-change="kinect.update()">  <span ng-Localize="'motionsensor.showcolor'"></span>
+				</label>
+			</p>
+
+
+			<div ng-show="kinect.show_color">
+
+				<span ng-Localize="'motionsensor.colorpos'"></span>
+
+				<p style="margin-left: 5px;">
+					<label ng-repeat="option in kinect.color_options" style="display: block">
+						<input type="radio" name="kinect.color" ng-model="kinect.color" value="{{option}}" ng-change="kinect.update()">
+						<span ng-Localize="'motionsensor.showcolor.'+ option"></span>
+					</label>
+				</p>
+			</div>
+
+			<div  ng-show="kinect.show_color">
+				<span ng-Localize="'motionsensor.colorsize'"></span>
+
+				<p style="margin-left: 5px;">
+					<label ng-repeat="option in kinect.size_options" style="display: block">
+						<input type="radio" name="kinect.color_size" ng-model="kinect.color_size" value="{{option}}" ng-change="kinect.update()">
+						<span ng-Localize="'motionsensor.colorsize.'+ option"></span>
+					</label>
+				</p>
+			</div>
+
+		</div>
+
+	</li>
+
+</ul>
+
+</body>
+</html>

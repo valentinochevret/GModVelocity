@@ -1,0 +1,13 @@
+*.log
+*.tmp
+*.mdmp
+*.dmp
+garrysmod/cfg/config.cfg
+garrysmod/cl.db
+garrysmod/data/
+garrysmod/cache/
+garrysmod/download/
+garrysmod/addons/gmod_velocity_opt/.vel_theme_stamp
+velocity_opt_flags.txt
+velocity_status.txt
+crashes/
