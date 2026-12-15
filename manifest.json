@@ -1,6 +1,6 @@
 {
-    "version":  "2.6.2",
-    "updated_at":  "2026-12-15T02:42:41Z",
+    "version":  "2.6.3",
+    "updated_at":  "2026-12-15T02:46:34Z",
     "file_count":  143,
     "files":  [
                   {
@@ -385,8 +385,8 @@
                   },
                   {
                       "path":  "GModVelocity.exe",
-                      "size":  65024,
-                      "sha256":  "b4668a9e4de4ced2c5fd282aa941a4cb39654eaec76c371c89ab2efd8919dc53"
+                      "size":  68608,
+                      "sha256":  "694dbf8a228a94c3ee35279754e0a96cea836a0c408224a55c8fd28887af4315"
                   },
                   {
                       "path":  "velocity_intro_master.png",
