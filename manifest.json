@@ -1,6 +1,6 @@
 {
-    "version":  "2.6.1",
-    "updated_at":  "2026-12-14T05:40:55Z",
+    "version":  "2.6.2",
+    "updated_at":  "2026-12-15T02:42:41Z",
     "file_count":  143,
     "files":  [
                   {
@@ -125,8 +125,8 @@
                   },
                   {
                       "path":  "garrysmod/cfg/autoexec.cfg",
-                      "size":  4764,
-                      "sha256":  "9b35d94e670a2d2b5e00e5393b1515bd0b08aedd2089a1fe52e2d6362f62674c"
+                      "size":  4765,
+                      "sha256":  "bb3f693b8d95b02e1689c7ffedf35b1eb29a4b0e32beebc9193ab2ae7a6aaf1c"
                   },
                   {
                       "path":  "garrysmod/cfg/valve.rc",
@@ -385,8 +385,8 @@
                   },
                   {
                       "path":  "GModVelocity.exe",
-                      "size":  66560,
-                      "sha256":  "95b81c53c261c7d8e06e10037c2a0afa29af36481ef604f3868697fa35dc9bab"
+                      "size":  65024,
+                      "sha256":  "b4668a9e4de4ced2c5fd282aa941a4cb39654eaec76c371c89ab2efd8919dc53"
                   },
                   {
                       "path":  "velocity_intro_master.png",
