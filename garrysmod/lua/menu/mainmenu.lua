@@ -866,4 +866,15 @@ timer.Simple( 0, function()
 	timer.Simple( 5, function()
 		if ( !pnlMainMenu.menuLoaded ) then OnMenuFailedToLoad() end
 	end )
+
+	-- Enforce crash-safe single-thread mesh state AFTER GMod x86-64 hardcodes gmod_mcore_test=1 at boot!
+	local function VelocityEnforceCrashSafe()
+		RunConsoleCommand( "gmod_mcore_test", "0" )
+		RunConsoleCommand( "mat_queue_mode", "0" )
+		RunConsoleCommand( "mat_bufferprimitives", "0" )
+		RunConsoleCommand( "r_hwmorph", "1" )
+	end
+	timer.Simple( 0.5, VelocityEnforceCrashSafe )
+	timer.Simple( 2.0, VelocityEnforceCrashSafe )
+	hook.Add( "LoadingStatus", "VelocityEnforceCrashSafeOnJoin", VelocityEnforceCrashSafe )
 end )

@@ -1,6 +1,6 @@
 {
-    "version":  "2.8.2",
-    "updated_at":  "2026-12-15T04:20:17Z",
+    "version":  "2.8.3",
+    "updated_at":  "2026-12-15T04:36:57Z",
     "file_count":  143,
     "files":  [
                   {
@@ -245,8 +245,8 @@
                   },
                   {
                       "path":  "garrysmod/lua/menu/mainmenu.lua",
-                      "size":  27852,
-                      "sha256":  "067449f9fa44266911c0ddcba3be80f32e8214c071a14efb1a2765eb4997ed37"
+                      "size":  28380,
+                      "sha256":  "4874fe943f8b793e4d12c364c92abaedfadfe4f4aa8f5fb3e3f4d03c9e8e793d"
                   },
                   {
                       "path":  "garrysmod/lua/menu/menu.lua",
