@@ -720,24 +720,24 @@ local VEL_OPT_COMMANDS = {
 		on  = { { "fps_max", "0" } },
 		off = { { "fps_max", "300" } }
 	},
-	-- 2: Multicore DX9
+	-- 2: Multicore DX9 (crash-safe on DarkRP: gmod_mcore_test 0 prevents "Getting a dynamic mesh without resolving the previous one")
 	{
-		on  = { { "gmod_mcore_test", "1" }, { "mat_queue_mode", "2" }, { "cl_threaded_bone_setup", "1" }, { "r_threaded_particles", "1" }, { "r_queued_ropes", "1" }, { "studio_queue_mode", "1" } },
+		on  = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "-1" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } },
 		off = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "0" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } }
 	},
 	-- 3: Occlusion & Z-Buffer
 	{
-		on  = { { "r_occlusion", "1" }, { "r_fastzreject", "0" }, { "r_hunkalloclightmaps", "1" } },
-		off = { { "r_occlusion", "0" }, { "r_fastzreject", "-1" } }
+		on  = { { "r_occlusion", "1" }, { "r_fastzreject", "0" }, { "r_hunkalloclightmaps", "0" } },
+		off = { { "r_occlusion", "0" }, { "r_fastzreject", "-1" }, { "r_hunkalloclightmaps", "0" } }
 	},
-	-- 4: Fast Shaders & No Shadows
+	-- 4: Fast Shaders & No Shadows (preserves Car Dealer DModelPanel/DHTML clipping & sync)
 	{
-		on  = { { "r_shadows", "0" }, { "r_shadowrendertotexture", "0" }, { "r_dynamic", "0" }, { "r_3dsky", "0" }, { "mat_bumpmap", "0" }, { "mat_specular", "0" }, { "mat_hdr_level", "0" }, { "mat_reducefillrate", "1" }, { "mat_disable_bloom", "1" }, { "mat_disable_ps_patch", "1" }, { "mat_fastclip", "1" }, { "mat_frame_sync_enable", "0" }, { "r_hwmorph", "0" }, { "r_renderoverlayfragment", "0" } },
-		off = { { "r_shadows", "1" }, { "r_shadowrendertotexture", "1" }, { "r_dynamic", "1" }, { "r_3dsky", "1" }, { "mat_bumpmap", "1" }, { "mat_specular", "1" }, { "mat_hdr_level", "2" }, { "mat_reducefillrate", "0" }, { "mat_disable_bloom", "0" }, { "mat_disable_ps_patch", "0" }, { "mat_fastclip", "0" }, { "mat_frame_sync_enable", "1" }, { "r_hwmorph", "1" }, { "r_renderoverlayfragment", "1" } }
+		on  = { { "r_shadows", "0" }, { "r_shadowrendertotexture", "0" }, { "r_dynamic", "0" }, { "r_3dsky", "0" }, { "mat_bumpmap", "0" }, { "mat_specular", "0" }, { "mat_hdr_level", "0" }, { "mat_disable_bloom", "1" }, { "r_hwmorph", "0" } },
+		off = { { "r_shadows", "1" }, { "r_shadowrendertotexture", "1" }, { "r_dynamic", "1" }, { "r_3dsky", "1" }, { "mat_bumpmap", "1" }, { "mat_specular", "1" }, { "mat_hdr_level", "2" }, { "mat_disable_bloom", "0" }, { "r_hwmorph", "1" } }
 	},
-	-- 5: Aggressive LOD
+	-- 5: Balanced LOD (keeps Physics Gun & rocks crisp)
 	{
-		on  = { { "r_lod", "2" }, { "r_rootlod", "2" }, { "r_staticprop_lod", "4" }, { "mat_picmip", "2" } },
+		on  = { { "r_lod", "1" }, { "r_rootlod", "1" }, { "r_staticprop_lod", "4" }, { "mat_picmip", "1" } },
 		off = { { "r_lod", "-1" }, { "r_rootlod", "0" }, { "r_staticprop_lod", "-1" }, { "mat_picmip", "0" } }
 	},
 	-- 6: Decals, Details & Ragdolls

@@ -1,6 +1,6 @@
 {
-    "version":  "2.7.9",
-    "updated_at":  "2026-12-15T04:04:56Z",
+    "version":  "2.8.0",
+    "updated_at":  "2026-12-15T04:10:30Z",
     "file_count":  143,
     "files":  [
                   {
@@ -126,7 +126,7 @@
                   {
                       "path":  "garrysmod/cfg/autoexec.cfg",
                       "size":  4238,
-                      "sha256":  "0feacfd343528e00be5bc3899331838a2b20842bdf5de24c5ec0898314b395f0"
+                      "sha256":  "5d8efe33f3d6675f10eb982f84c1d6263857fad2c208b8befa1aca675a171d36"
                   },
                   {
                       "path":  "garrysmod/cfg/valve.rc",
@@ -245,8 +245,8 @@
                   },
                   {
                       "path":  "garrysmod/lua/menu/mainmenu.lua",
-                      "size":  28173,
-                      "sha256":  "e26b1cee96d41a2a8a5c43a8ab3db990bc20c667f3458b44cd4bca2c1a396f5d"
+                      "size":  28089,
+                      "sha256":  "cd6256c24d5db167681ec18a7fa189c72ae6cf9cda770538e5b068f266a4408a"
                   },
                   {
                       "path":  "garrysmod/lua/menu/menu.lua",
