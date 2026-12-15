@@ -730,15 +730,15 @@ local VEL_OPT_COMMANDS = {
 		on  = { { "r_occlusion", "1" }, { "r_fastzreject", "0" }, { "r_hunkalloclightmaps", "0" } },
 		off = { { "r_occlusion", "0" }, { "r_fastzreject", "-1" }, { "r_hunkalloclightmaps", "0" } }
 	},
-	-- 4: Fast Shaders & No Shadows (preserves Car Dealer DModelPanel/DHTML clipping, sync & r_hwmorph 1)
+	-- 4: Safe Fast Shaders & No Shadows (never breaks DarkRP NPC/CarDealer shaders)
 	{
-		on  = { { "r_shadows", "0" }, { "r_shadowrendertotexture", "0" }, { "r_dynamic", "0" }, { "r_3dsky", "0" }, { "mat_bumpmap", "0" }, { "mat_specular", "0" }, { "mat_hdr_level", "0" }, { "mat_disable_bloom", "1" }, { "r_hwmorph", "1" } },
-		off = { { "r_shadows", "1" }, { "r_shadowrendertotexture", "1" }, { "r_dynamic", "1" }, { "r_3dsky", "1" }, { "mat_bumpmap", "1" }, { "mat_specular", "1" }, { "mat_hdr_level", "2" }, { "mat_disable_bloom", "0" }, { "r_hwmorph", "1" } }
+		on  = { { "r_shadows", "0" }, { "r_shadowrendertotexture", "0" }, { "r_dynamic", "0" }, { "r_3dsky", "0" }, { "mat_disable_bloom", "1" }, { "r_hwmorph", "1" } },
+		off = { { "r_shadows", "1" }, { "r_shadowrendertotexture", "1" }, { "r_dynamic", "1" }, { "r_3dsky", "1" }, { "mat_disable_bloom", "0" }, { "r_hwmorph", "1" } }
 	},
-	-- 5: Balanced LOD (keeps Physics Gun & rocks crisp)
+	-- 5: Balanced LOD (keeps Physics Gun, rocks & NPCs crisp)
 	{
-		on  = { { "r_lod", "1" }, { "r_rootlod", "1" }, { "r_staticprop_lod", "4" }, { "mat_picmip", "1" } },
-		off = { { "r_lod", "-1" }, { "r_rootlod", "0" }, { "r_staticprop_lod", "-1" }, { "mat_picmip", "0" } }
+		on  = { { "mat_picmip", "1" } },
+		off = { { "mat_picmip", "0" } }
 	},
 	-- 6: Decals, Details & Ragdolls
 	{

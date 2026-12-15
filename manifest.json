@@ -1,6 +1,6 @@
 {
-    "version":  "2.8.1",
-    "updated_at":  "2026-12-15T04:16:12Z",
+    "version":  "2.8.2",
+    "updated_at":  "2026-12-15T04:20:17Z",
     "file_count":  143,
     "files":  [
                   {
@@ -125,8 +125,8 @@
                   },
                   {
                       "path":  "garrysmod/cfg/autoexec.cfg",
-                      "size":  4237,
-                      "sha256":  "e4af92c1f633a8a28132d9117e8fba1699b801fe09aae3d68d050e85b2bbf91e"
+                      "size":  3453,
+                      "sha256":  "c3b5712f46ad795ebe088d6c0950556e60a81116fedd885e74ce508bd05d7b33"
                   },
                   {
                       "path":  "garrysmod/cfg/valve.rc",
@@ -245,8 +245,8 @@
                   },
                   {
                       "path":  "garrysmod/lua/menu/mainmenu.lua",
-                      "size":  28157,
-                      "sha256":  "09e19e77ab3ac68c47c5edde3beab812b5caa4067b2501d5329caae6ce92ba7a"
+                      "size":  27852,
+                      "sha256":  "067449f9fa44266911c0ddcba3be80f32e8214c071a14efb1a2765eb4997ed37"
                   },
                   {
                       "path":  "garrysmod/lua/menu/menu.lua",
@@ -385,8 +385,8 @@
                   },
                   {
                       "path":  "GModVelocity.exe",
-                      "size":  68608,
-                      "sha256":  "d6f24acb6ef83c1108eec6a9aa059cb7ecfb8d8988813c5daf52e61373774b2f"
+                      "size":  68096,
+                      "sha256":  "14bcb0997454b99e2f943d209ed0ce3d08923cff82927fb531bf72bb8e59d7e7"
                   },
                   {
                       "path":  "velocity_intro_master.png",
