@@ -720,24 +720,24 @@ local VEL_OPT_COMMANDS = {
 		on  = { { "fps_max", "0" } },
 		off = { { "fps_max", "300" } }
 	},
-	-- 2: Safe DX9 Queue (prevents "Getting a dynamic mesh without resolving the previous one" in DarkRP NPCs)
+	-- 2: Multicore DX9 (proven Steam x86-64 stack)
 	{
-		on  = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "0" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } },
+		on  = { { "gmod_mcore_test", "1" }, { "mat_queue_mode", "2" }, { "cl_threaded_bone_setup", "1" }, { "r_threaded_particles", "1" }, { "r_queued_ropes", "1" }, { "studio_queue_mode", "1" } },
 		off = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "0" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } }
 	},
 	-- 3: Occlusion & Z-Buffer
 	{
-		on  = { { "r_occlusion", "1" }, { "r_fastzreject", "0" }, { "r_hunkalloclightmaps", "0" } },
-		off = { { "r_occlusion", "0" }, { "r_fastzreject", "-1" }, { "r_hunkalloclightmaps", "0" } }
+		on  = { { "r_fastzreject", "-1" } },
+		off = { { "r_fastzreject", "0" } }
 	},
-	-- 4: Safe Fast Shaders & No Shadows (never breaks DarkRP NPC/CarDealer shaders)
+	-- 4: Safe Fast Shaders (preserves all DarkRP NPC/CarDealer dynamic meshes)
 	{
-		on  = { { "r_shadows", "0" }, { "r_shadowrendertotexture", "0" }, { "r_dynamic", "0" }, { "r_3dsky", "0" }, { "mat_disable_bloom", "1" }, { "r_hwmorph", "1" } },
-		off = { { "r_shadows", "1" }, { "r_shadowrendertotexture", "1" }, { "r_dynamic", "1" }, { "r_3dsky", "1" }, { "mat_disable_bloom", "0" }, { "r_hwmorph", "1" } }
+		on  = { { "mat_disable_bloom", "1" }, { "mat_motion_blur_enabled", "0" } },
+		off = { { "mat_disable_bloom", "0" }, { "mat_motion_blur_enabled", "1" } }
 	},
 	-- 5: Balanced LOD (keeps Physics Gun, rocks & NPCs crisp)
 	{
-		on  = { { "mat_picmip", "1" } },
+		on  = { { "mat_picmip", "0" } },
 		off = { { "mat_picmip", "0" } }
 	},
 	-- 6: Decals, Details & Ragdolls
@@ -866,14 +866,4 @@ timer.Simple( 0, function()
 	timer.Simple( 5, function()
 		if ( !pnlMainMenu.menuLoaded ) then OnMenuFailedToLoad() end
 	end )
-
-	-- Enforce crash-safe single-thread mesh state AFTER GMod x86-64 hardcodes gmod_mcore_test=1 at boot!
-	local function VelocityEnforceCrashSafe()
-		RunConsoleCommand( "gmod_mcore_test", "0" )
-		RunConsoleCommand( "mat_queue_mode", "0" )
-		RunConsoleCommand( "r_hwmorph", "1" )
-	end
-	timer.Simple( 0.5, VelocityEnforceCrashSafe )
-	timer.Simple( 2.0, VelocityEnforceCrashSafe )
-	hook.Add( "LoadingStatus", "VelocityEnforceCrashSafeOnJoin", VelocityEnforceCrashSafe )
 end )
