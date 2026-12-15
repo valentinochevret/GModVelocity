@@ -19,11 +19,11 @@ local math_floor = math.floor
 local math_Round = math.Round
 local table_sort = table.sort
 
--- Smooth LuaJIT GC + expanded JIT trace/mcode cache (prevents trace-eviction stutters!)
-collectgarbage( "setpause", 140 )
-collectgarbage( "setstepmul", 240 )
+-- Ultra-smooth LuaJIT GC (tiny steps, zero 0.5ms P05 micro-dips) + expanded JIT trace/mcode cache
+collectgarbage( "setpause", 200 )
+collectgarbage( "setstepmul", 120 )
 if ( jit and jit.opt ) then
-	pcall( jit.opt.start, "maxtrace=6000", "maxmcode=8192" )
+	pcall( jit.opt.start, "maxtrace=8000", "maxmcode=16384" )
 end
 
 if ( CLIENT ) then
