@@ -720,10 +720,10 @@ local VEL_OPT_COMMANDS = {
 		on  = { { "fps_max", "0" } },
 		off = { { "fps_max", "300" } }
 	},
-	-- 2: Safe DX9 Queue (prevents "Getting a dynamic mesh without resolving the previous one" in rcd_cardealer/DarkRP NPCs)
+	-- 2: Safe DX9 Queue (prevents "Getting a dynamic mesh without resolving the previous one" in DarkRP NPCs)
 	{
-		on  = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "0" }, { "mat_bufferprimitives", "0" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } },
-		off = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "0" }, { "mat_bufferprimitives", "0" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } }
+		on  = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "0" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } },
+		off = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "0" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } }
 	},
 	-- 3: Occlusion & Z-Buffer
 	{
@@ -871,7 +871,6 @@ timer.Simple( 0, function()
 	local function VelocityEnforceCrashSafe()
 		RunConsoleCommand( "gmod_mcore_test", "0" )
 		RunConsoleCommand( "mat_queue_mode", "0" )
-		RunConsoleCommand( "mat_bufferprimitives", "0" )
 		RunConsoleCommand( "r_hwmorph", "1" )
 	end
 	timer.Simple( 0.5, VelocityEnforceCrashSafe )
