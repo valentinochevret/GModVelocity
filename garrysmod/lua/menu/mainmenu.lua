@@ -720,19 +720,19 @@ local VEL_OPT_COMMANDS = {
 		on  = { { "fps_max", "0" } },
 		off = { { "fps_max", "300" } }
 	},
-	-- 2: Multicore DX9 (crash-safe on DarkRP: gmod_mcore_test 0 prevents "Getting a dynamic mesh without resolving the previous one")
+	-- 2: Safe DX9 Queue (prevents "Getting a dynamic mesh without resolving the previous one" in rcd_cardealer/DarkRP NPCs)
 	{
-		on  = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "-1" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } },
-		off = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "0" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } }
+		on  = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "0" }, { "mat_bufferprimitives", "0" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } },
+		off = { { "gmod_mcore_test", "0" }, { "mat_queue_mode", "0" }, { "mat_bufferprimitives", "0" }, { "cl_threaded_bone_setup", "0" }, { "r_threaded_particles", "0" }, { "r_queued_ropes", "0" }, { "studio_queue_mode", "0" } }
 	},
 	-- 3: Occlusion & Z-Buffer
 	{
 		on  = { { "r_occlusion", "1" }, { "r_fastzreject", "0" }, { "r_hunkalloclightmaps", "0" } },
 		off = { { "r_occlusion", "0" }, { "r_fastzreject", "-1" }, { "r_hunkalloclightmaps", "0" } }
 	},
-	-- 4: Fast Shaders & No Shadows (preserves Car Dealer DModelPanel/DHTML clipping & sync)
+	-- 4: Fast Shaders & No Shadows (preserves Car Dealer DModelPanel/DHTML clipping, sync & r_hwmorph 1)
 	{
-		on  = { { "r_shadows", "0" }, { "r_shadowrendertotexture", "0" }, { "r_dynamic", "0" }, { "r_3dsky", "0" }, { "mat_bumpmap", "0" }, { "mat_specular", "0" }, { "mat_hdr_level", "0" }, { "mat_disable_bloom", "1" }, { "r_hwmorph", "0" } },
+		on  = { { "r_shadows", "0" }, { "r_shadowrendertotexture", "0" }, { "r_dynamic", "0" }, { "r_3dsky", "0" }, { "mat_bumpmap", "0" }, { "mat_specular", "0" }, { "mat_hdr_level", "0" }, { "mat_disable_bloom", "1" }, { "r_hwmorph", "1" } },
 		off = { { "r_shadows", "1" }, { "r_shadowrendertotexture", "1" }, { "r_dynamic", "1" }, { "r_3dsky", "1" }, { "mat_bumpmap", "1" }, { "mat_specular", "1" }, { "mat_hdr_level", "2" }, { "mat_disable_bloom", "0" }, { "r_hwmorph", "1" } }
 	},
 	-- 5: Balanced LOD (keeps Physics Gun & rocks crisp)
